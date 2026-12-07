@@ -1,0 +1,27 @@
+{
+  "name": "@datmind/marca",
+  "version": "1.0.0",
+  "description": "Marca común de las herramientas de Datmind: colores, letra, logo, íconos, piezas del menú y paleta de gráficos. La misma del sitio de Datmind.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": ["marca.css", "fonts", "assets", "icons", "src"],
+  "exports": {
+    "./marca.css": "./marca.css",
+    "./Logo": "./src/Logo.tsx",
+    "./NavLink": "./src/NavLink.tsx",
+    "./NavGroupLabel": "./src/NavGroupLabel.tsx",
+    "./EngineStatusLine": "./src/EngineStatusLine.tsx",
+    "./colors": "./src/colors.ts",
+    "./icons/*": "./icons/*",
+    "./assets/*": "./assets/*",
+    "./fonts/*": "./fonts/*"
+  },
+  "peerDependencies": {
+    "next": ">=16",
+    "react": ">=19",
+    "tailwindcss": ">=4"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

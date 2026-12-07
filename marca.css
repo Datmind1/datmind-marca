@@ -1,0 +1,98 @@
+/* Marca Datmind — la misma del sitio de Datmind (datmind.com): neutros fríos con
+   base azul marino (ink), azul Datmind (brand), títulos en Latin Modern.
+   Todas las herramientas la importan desde aquí, después de Tailwind:
+
+     @import "tailwindcss";
+     @import "@datmind/marca/marca.css";
+
+   Nada de esto se redefine en una herramienta: un cambio de marca es una
+   versión nueva de este paquete. */
+
+/* Para que Tailwind genere las clases que usan los componentes del paquete. */
+@source "./src";
+
+/* Latin Modern, la letra de los títulos del sitio (mismos archivos). */
+@font-face { font-family: "Latin Modern"; src: url("./fonts/LM-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Latin Modern"; src: url("./fonts/LM-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+@theme inline {
+  /* Cada herramienta carga Inter y DM Mono con next/font en estas variables. */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-dm-mono);
+  --font-serif: "Latin Modern", "Latin Modern Roman", "CMU Serif", Georgia, serif;
+
+  --color-ink-50: #f8f9fb;
+  --color-ink-100: #f4f6f9;
+  --color-ink-200: #dde3ea;
+  --color-ink-300: #c3ccd7;
+  --color-ink-400: #94a1b2;
+  --color-ink-500: #6b7a8d;
+  --color-ink-600: #4b5b70;
+  --color-ink-700: #34465c;
+  --color-ink-800: #1c3550;
+  --color-ink-900: #0b1b2b;
+
+  --color-brand-50: #f3f6ff;
+  --color-brand-100: #e8efff;
+  --color-brand-200: #cbdaff;
+  --color-brand-300: #a3bcff;
+  --color-brand-400: #6f96ff;
+  --color-brand-500: #4b80ff;
+  --color-brand-600: #2f6bff;
+  --color-brand-700: #1d4fd8;
+  --color-brand-800: #13283d;
+  --color-brand-900: #0b1b2b;
+
+  /* Estados: reservados para bien / aviso / error, nunca como color de una serie. */
+  --color-success-50: #e8f7f1;
+  --color-success-500: #1baf7a;
+  --color-success-700: #147854;
+  --color-warning-50: #fdf4e3;
+  --color-warning-500: #d1901a;
+  --color-warning-700: #8f6110;
+  --color-danger-50: #fdecec;
+  --color-danger-500: #d64545;
+  --color-danger-700: #992f2f;
+
+  /* Series de gráficos, en este orden y nunca en ciclo (ver src/colors.ts). */
+  --color-series-1: #2f6bff;
+  --color-series-2: #e5672a;
+  --color-series-3: #0e9f8e;
+  --color-series-4: #d2a106;
+
+  --shadow-raised: 0 1px 2px 0 rgb(11 27 43 / 0.04), 0 1px 3px 0 rgb(11 27 43 / 0.06);
+  --shadow-overlay: 0 4px 6px -2px rgb(11 27 43 / 0.05), 0 12px 20px -4px rgb(11 27 43 / 0.1);
+  --shadow-modal: 0 8px 12px -4px rgb(11 27 43 / 0.06), 0 24px 40px -8px rgb(11 27 43 / 0.16);
+}
+
+body {
+  background: var(--color-ink-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Títulos con la serifa del sitio. Latin Modern solo tiene peso regular: fuera de
+   capas, esta regla gana a font-semibold y no se fabrica una negrita falsa. */
+.text-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* La cabecita del logo, como máscara: toma el color del fondo que se le ponga. */
+.datmind-cabeza {
+  -webkit-mask: url("./assets/cabeza.png") center / contain no-repeat;
+  mask: url("./assets/cabeza.png") center / contain no-repeat;
+  aspect-ratio: 255 / 386;
+  width: auto;
+}
+
+/* Impresión: hoja blanca y margen pequeño. */
+@media print {
+  @page {
+    margin: 8mm;
+  }
+  body {
+    background: #fff;
+  }
+}
