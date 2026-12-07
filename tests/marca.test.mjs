@@ -27,6 +27,8 @@ test("ninguna serie usa un color de estado (bien, aviso, error)", () => {
 test("el azul de marca y el marino son los del sitio", () => {
   assert.equal(token("brand-600"), "#2f6bff");
   assert.equal(token("ink-900"), "#0b1b2b");
+  assert.equal(colors.match(/blueLight: "(#[0-9a-f]{6})"/i)[1].toLowerCase(), token("brand-200"));
+  assert.equal(colors.match(/blue: "(#[0-9a-f]{6})"/i)[1].toLowerCase(), token("brand-600"));
 });
 
 test("los archivos que pide marca.css existen", () => {

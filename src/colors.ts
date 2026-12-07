@@ -25,5 +25,6 @@ export const CHART = {
 export const BRAND = {
   navy: "#0b1b2b", // ink-900, color del tema del navegador
   blue: "#2f6bff", // brand-600
+  blueLight: "#cbdaff", // brand-200, relleno suave de una figura seleccionada
   logo: "#0c3b5d", // la cabecita, como en el sitio
 } as const;
